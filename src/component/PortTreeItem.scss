@@ -1,0 +1,130 @@
+.port-tree-item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+    margin-bottom: 10px;
+
+    // Item content wrapper
+    > div:first-child {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;       
+        padding: 10px;
+        position: relative;
+        min-height: 0px; // Consistent height for calculations
+
+        // Horizontal line connecting to vertical line
+        &::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 0;
+            border-top: 1px dotted #ddd;
+            z-index: 1;
+        }
+    }
+
+    // Input field styling
+    .port-tree-item-input {
+        height: 30px;
+        margin-right: auto;
+        border: none;
+        outline: none;
+        padding: 5px;
+        box-sizing: border-box;
+        font-size: 12px;
+        font-weight: 400;
+        color: #333;
+        background-color: #ffffff;
+        border-radius: 4px;
+        border: 1px solid #e5e5e5;
+        flex: 1;
+        max-width: 100px;
+        transition: border-color 0.2s ease;
+
+        &:focus {
+            border: 2px solid #007aff;
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+    }
+
+    .read-only-input {
+        background-color: #f5f5f5;
+        border: 1px solid #e5e5e5;
+        color: #333;
+    }
+
+    // Children container
+    .port-tree-item-children {
+        margin-left: 40px;
+        margin-top: 15px;
+        position: relative;
+
+        // Line from parent to first child
+        &::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: -28px; // Start from parent's center
+            height: 55px; // Reach first child's center
+            width: 0;
+            border-left: 1px dotted #ddd;
+            z-index: 0;
+        }
+
+        // Each child (except last) draws line to next sibling
+        > .port-tree-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 27px; // Start from this child's center
+            height: calc(100% + 10px); // Extend to next sibling
+            width: 0;
+            border-left: 1px dotted #ddd;
+            z-index: 0;
+        }
+    }
+
+    .btn-tree-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 12px;
+        font-weight: 400;
+        background-color: #ffffff;
+        color: #007aff;
+        border: 1px dashed #2589f5;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        outline: none;
+        opacity: 0;
+        visibility: hidden;
+
+        &:hover {
+            background-color: #007aff;
+            color: #ffffff;
+            border-style: solid;
+        }
+
+        &:active {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            transform: translateY(1px);
+        }
+    }
+
+    .btn-tree-add-hovered {
+       opacity: 1;
+       visibility: visible;
+    }
+}
